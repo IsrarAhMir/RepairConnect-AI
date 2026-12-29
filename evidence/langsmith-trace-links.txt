@@ -1,0 +1,2 @@
+Successful trace: https://smith.langchain.com/o/f08db1e1-39a2-4f8f-bc06-a2f639eb0cf8/projects/p/e8da145e-e3f9-44f1-b3b6-ed0fb49a3995/r/01a2c16d-8e3f-7e3c-b03b-2d0102f91430?poll=true
+Failed trace (injected): https://smith.langchain.com/o/f08db1e1-39a2-4f8f-bc06-a2f639eb0cf8/projects/p/e8da145e-e3f9-44f1-b3b6-ed0fb49a3995/r/01a2c16d-8efd-7841-a109-b66afb289f03?poll=true

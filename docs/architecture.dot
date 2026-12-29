@@ -1,0 +1,28 @@
+digraph RepairConnect {
+  graph [bgcolor="#f4f7f6", rankdir=TB, pad="0.35", nodesep="0.35", ranksep="0.38", fontname="DejaVu Sans", labelloc=t, label="RepairConnect • Multi-agent workflow", fontsize=21, fontcolor="#143b3b"];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, color="#b2cbc3", fillcolor="#ffffff", fontcolor="#143b3b", margin="0.16,0.11"];
+  edge [color="#638b7d", fontname="DejaVu Sans", fontsize=10, fontcolor="#355d54", arrowsize=0.7];
+  user [label="Demo dashboard\nText / keypad / speech playback",fillcolor="#d9efe4"];
+  calling [label="CALLING AGENT\nIntent and language"];
+  route [shape=diamond,label="Intent?",fillcolor="#eaf4ee"];
+  detail [label="DETAIL AGENT\nProblem • landmark • time"];
+  rag [label="RAG • LangChain\nFAQ and mock price list"];
+  direct [label="Direct action\nCancel / retry / opt-out"];
+  decision [label="DECISION AGENT\nValidate, schedule, or escalate",fillcolor="#d9efe4",penwidth=1.5];
+  sql [shape=cylinder,label="PostgreSQL\nBookings · waiting list\nResponses · outbox"];
+  mongo [shape=cylinder,label="MongoDB\nTranscripts · JSON\nDecision audit"];
+  human [label="Human follow-up\nUrgent / unclear / unknown"];
+  reply [label="Customer response\nActual decision + reason"];
+  trace [label="LangSmith\nWhen API key configured",style="rounded,dashed,filled",fillcolor="#ffffff"];
+  user->calling->route;
+  route->detail[label="Details / time"];route->rag[label="FAQ"];route->direct[label="Other intent"];
+  {rank=same;detail;rag;direct;}
+  detail->decision;rag->decision;direct->decision;
+  decision->sql[label="Atomic write"];
+  sql->mongo[label="Outbox upsert"];
+  decision->human[label="Handoff needed"];
+  decision->reply[label="Reply"];
+  human->reply;
+  calling->trace[style=dashed,constraint=false];decision->trace[style=dashed,constraint=false];
+  {rank=same;sql;human;trace;}
+}

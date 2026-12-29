@@ -1,0 +1,32 @@
+[
+  {
+    "id": "FAQ-01",
+    "keywords": "hours opening time working hours service timing खुलने समय kab time",
+    "answer": "Our technicians visit between 9 AM and 6 PM. We can check the available appointment slots for you.",
+    "hi": "हमारी सर्विस सुबह 9 से शाम 6 बजे तक है। मैं उपलब्ध समय देख सकता हूँ।"
+  },
+  {
+    "id": "FAQ-02",
+    "keywords": "warranty guarantee warranty card warranty coverage वारंटी",
+    "answer": "Please keep your invoice or warranty card ready for the technician. Coverage is checked against your appliance and warranty documents.",
+    "hi": "कृपया बिल या वारंटी कार्ड तैयार रखें। टेक्नीशियन आपके दस्तावेज़ देखकर कवरेज की पुष्टि करेंगे।"
+  },
+  {
+    "id": "FAQ-03",
+    "keywords": "payment pay cash upi card भुगतान",
+    "answer": "Payment options are confirmed by the technician after the service estimate is approved.",
+    "hi": "सर्विस का अनुमान मंज़ूर होने के बाद टेक्नीशियन भुगतान के विकल्प बताएंगे।"
+  },
+  {
+    "id": "FAQ-04",
+    "keywords": "services appliances repair washing machine refrigerator microwave geyser dishwasher air conditioner",
+    "answer": "We service washing machines, refrigerators, air conditioners, microwaves, geysers and dishwashers.",
+    "hi": "हम वॉशिंग मशीन, फ्रिज, एसी, माइक्रोवेव, गीजर और डिशवॉशर की सर्विस करते हैं।"
+  },
+  {
+    "id": "PRICE-01",
+    "keywords": "inspection diagnostic visit callout fee charge inspection fee visit fee",
+    "answer": "In the mock price list, the standard diagnostic visit fee is ₹299. Repair parts and labour are quoted separately after inspection.",
+    "hi": "नमूना मूल्य सूची में जाँच विज़िट का शुल्क ₹299 है। मरम्मत और पुर्ज़ों का अलग अनुमान जाँच के बाद बताया जाएगा।"
+  }
+]

@@ -1,0 +1,27 @@
+test_01_confirm (test_workflow.WorkflowTests.test_01_confirm) ... ok
+test_02_no_answer (test_workflow.WorkflowTests.test_02_no_answer) ... ok
+test_03_reversed_confirmation (test_workflow.WorkflowTests.test_03_reversed_confirmation) ... ok
+test_04_vague_time (test_workflow.WorkflowTests.test_04_vague_time) ... ok
+test_05_full_slot (test_workflow.WorkflowTests.test_05_full_slot) ... ok
+test_06_safety_escalation (test_workflow.WorkflowTests.test_06_safety_escalation) ... ok
+test_07_unknown_price (test_workflow.WorkflowTests.test_07_unknown_price) ... ok
+test_08_opt_out (test_workflow.WorkflowTests.test_08_opt_out) ... ok
+test_09_cancel_waiting_and_replay (test_workflow.WorkflowTests.test_09_cancel_waiting_and_replay) ... ok
+test_10_successful_reschedule (test_workflow.WorkflowTests.test_10_successful_reschedule) ... ok
+test_11_hindi_details (test_workflow.WorkflowTests.test_11_hindi_details) ... ok
+test_12_faq_grounded (test_workflow.WorkflowTests.test_12_faq_grounded) ... ok
+test_13_invalid_input (test_workflow.WorkflowTests.test_13_invalid_input) ... ok
+test_14_no_double_booking (test_workflow.WorkflowTests.test_14_no_double_booking) ... ok
+test_15_outbox_recovery (test_workflow.WorkflowTests.test_15_outbox_recovery) ... ok
+test_16_concurrent_reschedule (test_workflow.WorkflowTests.test_16_concurrent_reschedule) ... ok
+test_17_devanagari (test_workflow.WorkflowTests.test_17_devanagari) ... ok
+test_18_dataset (test_workflow.WorkflowTests.test_18_dataset) ... ok
+test_19_llm_chain_contract (test_workflow.WorkflowTests.test_19_llm_chain_contract) ... ok
+test_20_llm_failure_fallback (test_workflow.WorkflowTests.test_20_llm_failure_fallback) ... ok
+test_21_live_ollama_client_contract_with_mock_server (test_workflow.WorkflowTests.test_21_live_ollama_client_contract_with_mock_server) ... ok
+test_22_mock_inspection_price_grounded (test_workflow.WorkflowTests.test_22_mock_inspection_price_grounded) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.944s
+
+OK

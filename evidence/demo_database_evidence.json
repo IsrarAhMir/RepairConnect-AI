@@ -1,0 +1,306 @@
+{
+  "sql_backend": "PostgreSQL",
+  "document_backend": "MongoDB",
+  "schedule_query_result": [
+    {
+      "technician": "Anita",
+      "day": "2026-12-30",
+      "slot": "10:30",
+      "customer": "Arjun Das",
+      "status": "escalated"
+    },
+    {
+      "technician": "Anita",
+      "day": "2026-12-30",
+      "slot": "12:00",
+      "customer": "Priya Joshi",
+      "status": "pending"
+    },
+    {
+      "technician": "Anita",
+      "day": "2026-12-30",
+      "slot": "15:30",
+      "customer": "Neha Sharma",
+      "status": "confirmed"
+    },
+    {
+      "technician": "Sameer",
+      "day": "2026-12-30",
+      "slot": "09:00",
+      "customer": "Aamir Shah",
+      "status": "confirmed"
+    },
+    {
+      "technician": "Sameer",
+      "day": "2026-12-30",
+      "slot": "10:30",
+      "customer": "Sana Malik",
+      "status": "pending"
+    },
+    {
+      "technician": "Sameer",
+      "day": "2026-12-30",
+      "slot": "12:00",
+      "customer": "Farhan Khan",
+      "status": "pending"
+    },
+    {
+      "technician": "Sameer",
+      "day": "2026-12-30",
+      "slot": "14:00",
+      "customer": "Kavya Singh",
+      "status": "pending"
+    },
+    {
+      "technician": "Vikram",
+      "day": "2026-12-30",
+      "slot": "09:00",
+      "customer": "Ali Raza",
+      "status": "offered"
+    },
+    {
+      "technician": "Vikram",
+      "day": "2026-12-30",
+      "slot": "10:30",
+      "customer": "Meera Verma",
+      "status": "pending"
+    },
+    {
+      "technician": "Vikram",
+      "day": "2026-12-30",
+      "slot": "12:00",
+      "customer": "Ishaan Gupta",
+      "status": "pending"
+    }
+  ],
+  "human_escalation_document": {
+    "action": "escalate_urgent",
+    "reason": "Potential appliance safety issue; human intervention required.",
+    "reply": "Please stop using the appliance. If there is smoke or fire, move away and contact emergency services. I'll flag this for our team immediately.",
+    "status": "escalated",
+    "human_handoff": true,
+    "event_id": "eb58cb5a-5fc0-48fb-8764-116d00cb66d3",
+    "appointment_id": 5,
+    "customer_text": "There is a burning smell from the appliance",
+    "intent": "urgent",
+    "details": {
+      "problem": "There is a burning smell from the appliance",
+      "landmark": null,
+      "preferred_time": null,
+      "appliance": "Washing machine"
+    },
+    "language": "en",
+    "rag_source": null,
+    "parser": "guarded rules",
+    "flow": [
+      "Calling Agent",
+      "Detail Agent",
+      "Decision Agent"
+    ],
+    "created_at": "2026-12-29T08:00:35.286006+00:00"
+  },
+  "events": [
+    {
+      "action": "opt_out",
+      "reason": "Customer requested no further calls.",
+      "reply": "Understood. I've stopped further calls to this number. Your existing appointment has not been cancelled.",
+      "status": "pending",
+      "event_id": "58de1768-133c-475c-a33c-0a879014a05d",
+      "appointment_id": 6,
+      "customer_text": "Do not call me again",
+      "intent": "opt_out",
+      "details": {},
+      "language": "en",
+      "rag_source": null,
+      "parser": "guarded rules",
+      "flow": [
+        "Calling Agent",
+        "Decision Agent"
+      ],
+      "created_at": "2026-12-29T08:00:35.738240+00:00"
+    },
+    {
+      "action": "escalate_urgent",
+      "reason": "Potential appliance safety issue; human intervention required.",
+      "reply": "Please stop using the appliance. If there is smoke or fire, move away and contact emergency services. I'll flag this for our team immediately.",
+      "status": "escalated",
+      "human_handoff": true,
+      "event_id": "eb58cb5a-5fc0-48fb-8764-116d00cb66d3",
+      "appointment_id": 5,
+      "customer_text": "There is a burning smell from the appliance",
+      "intent": "urgent",
+      "details": {
+        "problem": "There is a burning smell from the appliance",
+        "landmark": null,
+        "preferred_time": null,
+        "appliance": "Washing machine"
+      },
+      "language": "en",
+      "rag_source": null,
+      "parser": "guarded rules",
+      "flow": [
+        "Calling Agent",
+        "Detail Agent",
+        "Decision Agent"
+      ],
+      "created_at": "2026-12-29T08:00:35.286006+00:00"
+    },
+    {
+      "action": "escalate_unknown",
+      "reason": "Requested information is not in the company knowledge base.",
+      "reply": "I don't have a confirmed answer to that. I'll ask a human colleague to follow up rather than guess.",
+      "status": "pending",
+      "human_handoff": true,
+      "event_id": "a929cb07-5169-4242-bb1a-b71486f0200a",
+      "appointment_id": 4,
+      "customer_text": "How much will the repair cost?",
+      "intent": "faq",
+      "details": {},
+      "language": "en",
+      "rag_source": null,
+      "parser": "local rules (LLM disabled)",
+      "flow": [
+        "Calling Agent",
+        "RAG retrieval",
+        "Decision Agent"
+      ],
+      "created_at": "2026-12-29T08:00:34.815120+00:00"
+    },
+    {
+      "action": "cancel",
+      "reason": "Customer cancelled; released slot offered to the next eligible waiting customer.",
+      "reply": "I've cancelled your visit. Thank you for letting us know.",
+      "status": "cancelled",
+      "waiting_offer": {
+        "appointment_id": 11,
+        "customer": "Ali Raza",
+        "slot": "09:00"
+      },
+      "event_id": "5b22e16d-4806-4500-bb90-cb6519b1ab6d",
+      "appointment_id": 3,
+      "customer_text": "2",
+      "intent": "cancel",
+      "details": {},
+      "language": "en",
+      "rag_source": null,
+      "parser": "guarded rules",
+      "flow": [
+        "Calling Agent",
+        "Decision Agent"
+      ],
+      "created_at": "2026-12-29T08:00:34.299570+00:00"
+    },
+    {
+      "action": "reschedule",
+      "reason": "Specific requested slot is free; booked transactionally.",
+      "reply": "Done. Your visit is now at 15:30 with Anita.",
+      "status": "confirmed",
+      "event_id": "945c6c61-8433-4a88-ac29-2fe805c6f4fd",
+      "appointment_id": 2,
+      "customer_text": "15:30",
+      "intent": "reschedule",
+      "details": {
+        "problem": null,
+        "landmark": null,
+        "preferred_time": "15:30",
+        "appliance": "Refrigerator"
+      },
+      "language": "en",
+      "rag_source": null,
+      "parser": "local rules (LLM disabled)",
+      "flow": [
+        "Calling Agent",
+        "Detail Agent",
+        "Decision Agent"
+      ],
+      "created_at": "2026-12-29T08:00:33.888546+00:00"
+    },
+    {
+      "action": "slot_full",
+      "reason": "Requested slot is unavailable.",
+      "reply": "Let's choose an exact time. I can offer 14:00, 15:30, 17:00. Which works for you?",
+      "status": "pending",
+      "alternatives": [
+        "14:00",
+        "15:30",
+        "17:00"
+      ],
+      "human_handoff": false,
+      "event_id": "33d453ed-d83a-458d-b610-6e65d94f803c",
+      "appointment_id": 2,
+      "customer_text": "Please reschedule my visit to 10:30",
+      "intent": "reschedule",
+      "details": {
+        "problem": null,
+        "landmark": null,
+        "preferred_time": "10:30",
+        "appliance": "Refrigerator"
+      },
+      "language": "en",
+      "rag_source": null,
+      "parser": "local rules (LLM disabled)",
+      "flow": [
+        "Calling Agent",
+        "Detail Agent",
+        "Decision Agent"
+      ],
+      "created_at": "2026-12-29T08:00:33.533668+00:00"
+    },
+    {
+      "action": "details",
+      "reason": "Customer details saved; no implicit rescheduling.",
+      "reply": "Shukriya, maine details note kar li hain.",
+      "status": "confirmed",
+      "missing_fields": [],
+      "event_id": "9b59782a-2fe3-4f15-884a-55572ca11c30",
+      "appointment_id": 1,
+      "customer_text": "Meri washing machine kaam nahi kar rahi hai. Main hospital ke paas rehta hoon. 3 baje ke baad bhejna.",
+      "intent": "details",
+      "details": {
+        "problem": "Meri washing machine kaam nahi kar rahi hai",
+        "landmark": "Main hospital ke paas rehta hoon",
+        "preferred_time": "after 15:00",
+        "appliance": "Washing machine"
+      },
+      "language": "hinglish",
+      "rag_source": null,
+      "parser": "local rules (LLM disabled)",
+      "flow": [
+        "Calling Agent",
+        "Detail Agent",
+        "Decision Agent"
+      ],
+      "created_at": "2026-12-29T08:00:33.086985+00:00"
+    },
+    {
+      "action": "confirm",
+      "reason": "Customer confirmed the existing slot.",
+      "reply": "Thanks, your 09:00 visit is confirmed. Could you tell me what's wrong with the appliance?",
+      "status": "confirmed",
+      "missing_fields": [
+        "problem",
+        "landmark",
+        "preferred_time"
+      ],
+      "event_id": "03cb6877-c2ee-4fef-82f3-4a1cf6c0cf1e",
+      "appointment_id": 1,
+      "customer_text": "1",
+      "intent": "confirm",
+      "details": {
+        "problem": null,
+        "landmark": null,
+        "preferred_time": null,
+        "appliance": "Washing machine"
+      },
+      "language": "en",
+      "rag_source": null,
+      "parser": "guarded rules",
+      "flow": [
+        "Calling Agent",
+        "Detail Agent",
+        "Decision Agent"
+      ],
+      "created_at": "2026-12-29T08:00:32.703262+00:00"
+    }
+  ]
+}

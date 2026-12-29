@@ -1,0 +1,38 @@
+const $ = id => document.getElementById(id);
+let state, appointmentId=null, busy=false, started=false;
+const titles={overview:["Tomorrow's operations","Monitor appointment confirmations and technician availability."],calls:["Call simulator","Test the agents with realistic customer responses."],schedule:["Technician schedule","Review visits and current allocation."],waiting:["Waiting list","See customers waiting for an available repair slot."],logs:["Activity & logs","Review the decision trail and human escalations."]};
+function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
+function page(name){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===name));document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x.dataset.page===name));$("headline").textContent=titles[name][0];$("subtitle").textContent=titles[name][1];$("crumb").textContent=name.toUpperCase();window.scrollTo(0,0);}
+document.querySelectorAll("[data-page],[data-go]").forEach(x=>x.onclick=()=>page(x.dataset.page||x.dataset.go));
+function error(message){$("global-error").hidden=!message;$("global-error").textContent=message||"";}
+async function api(path,data){const res=await fetch(path,data===undefined?{}:{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const value=await res.json();if(!res.ok)throw Error(value.error||"Request failed");return value;}
+function pill(v){return el("span",v.replaceAll("_"," "), "pill "+v);}
+function td(tr,content){const cell=el("td");if(content instanceof Node)cell.append(content);else cell.textContent=content;tr.append(cell);}
+function customerCell(a){const box=el("div");box.append(el("span",a.name),el("small",a.appliance+(a.do_not_call?" · Opted out":"")));return box;}
+function callButton(a){const b=el("button","Call →","textbtn");b.disabled=a.status==="cancelled"||!!a.do_not_call;b.onclick=()=>{page("calls");$("appointment").value=a.id;startCall();};return b;}
+function render(){
+ const a=state.appointments, active=a.filter(x=>x.status!=="cancelled");
+ $("stack").textContent=state.sql+" · "+state.documents+" · LangGraph";
+ const stats=[["Booked visits",active.length,"Active schedule"],["Confirmed",a.filter(x=>x.status==="confirmed").length,"Customer accepted"],["Needs follow-up",a.filter(x=>["pending","retry","escalated"].includes(x.status)).length,"Unconfirmed / escalated"],["Waiting list",state.waiting.filter(x=>x.status==="waiting").length,"Ready for an offer"]];
+ $("stats").replaceChildren(...stats.map(([label,n,note])=>{const b=el("div",undefined,"stat");b.append(el("label",label),el("b",n),el("small",note));return b;}));
+ $("queue").replaceChildren(...active.slice(0,7).map(x=>{let tr=el("tr");td(tr,customerCell(x));td(tr,x.slot);td(tr,pill(x.status));td(tr,callButton(x));return tr;}));
+ $("workload").replaceChildren(...state.technicians.map(t=>{let n=active.filter(x=>x.technician_id===t.id).length;const item=el("div",undefined,"loaditem"),label=el("div",undefined,"loadlabel"),bar=el("div",undefined,"bar"),fill=el("span");label.append(el("span",t.name),el("strong",n+" / 6 visits"));fill.style.width=Math.min(100,n/6*100)+"%";bar.append(fill);item.append(label,bar);return item;}));
+ const f=$("techfilter").value;$("techfilter").replaceChildren(new Option("All technicians",""),...state.technicians.map(t=>new Option(t.name,t.id)));$("techfilter").value=f;
+ renderSchedule();
+ const selection=$("appointment").value;$("appointment").replaceChildren(...a.map(x=>{let o=new Option("#"+x.id+" · "+x.name+" · "+x.slot,x.id);o.disabled=x.status==="cancelled"||!!x.do_not_call;return o;}));if(selection)$("appointment").value=selection;
+ $("waitbody").replaceChildren(...state.waiting.map(x=>{const tr=el("tr");td(tr,x.priority);td(tr,x.name);td(tr,x.appliance);td(tr,pill(x.status));return tr;}));
+ const logs=state.logs||[];$("logbody").replaceChildren(...logs.map(x=>{const d=el("details"),s=el("summary"),p=el("pre",JSON.stringify(x,null,2));s.append(pill(x.action),el("span","#"+x.appointment_id+" · "+(x.customer_text||"No answer")),el("time",new Date(x.created_at).toLocaleString()));d.append(s,p);return d;}));if(!logs.length)$("logbody").append(el("p","No conversation events yet.","muted"));
+}
+function renderSchedule(){const f=$("techfilter").value;$("schedulebody").replaceChildren(...state.appointments.filter(x=>!f||String(x.technician_id)===f).map(x=>{const tr=el("tr");td(tr,customerCell(x));td(tr,x.day);td(tr,x.slot);td(tr,x.technician||"—");td(tr,pill(x.status));td(tr,callButton(x));return tr;}));}
+$("techfilter").onchange=renderSchedule;
+async function refresh(){state=await api("/api/state");render();}
+$("refresh").onclick=()=>refresh().catch(e=>error(e.message));
+function bubble(role,text){const chat=$("chat");chat.querySelector(".emptychat")?.remove();const b=el("div",undefined,"bubble"+(role==="Customer"?" customer":""));b.append(el("small",role),el("div",text));chat.append(b);chat.scrollTop=chat.scrollHeight;if(role==="RepairConnect"&&$("voice").checked&&"speechSynthesis"in window){const u=new SpeechSynthesisUtterance(text);u.lang=/[\u0900-\u097f]/.test(text)?"hi-IN":"en-IN";speechSynthesis.cancel();speechSynthesis.speak(u);}}
+function setBusy(v){busy=v;$("start").disabled=v;$("send").disabled=v||!started;$("appointment").disabled=v;document.querySelectorAll("[data-say]").forEach(b=>b.disabled=v||!started);}
+async function startCall(){if(busy)return;error("");setBusy(true);started=false;try{appointmentId=Number($("appointment").value);const r=await api("/api/start",{appointment_id:appointmentId});$("chat").replaceChildren();$("flow").textContent="Waiting for a customer response.";$("decision").textContent="No decision yet.";$("json").textContent="{}";bubble("RepairConnect",r.reply);started=true;}catch(e){error(e.message);}finally{setBusy(false);}}
+$("start").onclick=startCall;$("appointment").onchange=()=>{started=false;setBusy(false);};
+async function send(text){if(busy||!started||!text.trim())return;setBusy(true);error("");const event_id=window.crypto?.randomUUID?.()||Date.now()+"-"+Math.random();bubble("Customer",text);try{const r=await api("/api/turn",{appointment_id:appointmentId,text,event_id});bubble("RepairConnect",r.reply);$("flow").replaceChildren(...r.flow.map(v=>{const x=el("div",undefined,"node");x.append(el("span","✓"),el("div",v));return x;}));$("decision").replaceChildren(el("strong",r.action.replaceAll("_"," ").toUpperCase()),el("div",r.reason),el("p","Parser: "+r.parser),el("p","Log: "+r.log_delivery));if(r.human_handoff)$("decision").append(el("strong","Human follow-up required"));if(r.waiting_offer)$("decision").append(el("p","Waiting-list offer: "+r.waiting_offer.customer+" at "+r.waiting_offer.slot));$("json").textContent=JSON.stringify(r.details,null,2);if(["opt_out","cancel","blocked","closed","retry"].includes(r.action))started=false;await refresh();}catch(e){error(e.message);bubble("System","This turn wasn't completed. Check the error above before retrying.");}finally{setBusy(false);}}
+$("sendform").onsubmit=e=>{e.preventDefault();const text=$("message").value.trim();if(text&&started&&!busy){$("message").value="";send(text);}};
+document.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>send(b.dataset.say));
+$("download").onclick=()=>{const blob=new Blob([JSON.stringify(state.logs,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=el("a");a.href=url;a.download="call-events.json";a.click();URL.revokeObjectURL(url);};
+setBusy(false);refresh().catch(e=>error(e.message));

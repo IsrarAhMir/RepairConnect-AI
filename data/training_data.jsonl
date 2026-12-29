@@ -1,0 +1,12 @@
+{"input":"1","output":{"intent":"confirm","language":"en","problem":null,"landmark":null,"preferred_time":null}}
+{"input":"2","output":{"intent":"cancel","language":"en","problem":null,"landmark":null,"preferred_time":null}}
+{"input":"3","output":{"intent":"reschedule","language":"en","problem":null,"landmark":null,"preferred_time":null}}
+{"input":"[no answer]","output":{"intent":"no_answer","language":"en","problem":null,"landmark":null,"preferred_time":null}}
+{"input":"Actually, I will not be home.","output":{"intent":"unavailable","language":"en","problem":null,"landmark":null,"preferred_time":null}}
+{"input":"Come sometime after lunch, maybe.","output":{"intent":"reschedule","language":"en","problem":null,"landmark":null,"preferred_time":"afternoon"}}
+{"input":"Can you reschedule to 10:30?","output":{"intent":"reschedule","language":"en","problem":null,"landmark":null,"preferred_time":"10:30"}}
+{"input":"There is a burning smell from my washing machine.","output":{"intent":"urgent","language":"en","problem":"Burning smell from washing machine","landmark":null,"preferred_time":null}}
+{"input":"How much will the repair cost?","output":{"intent":"faq","language":"en","problem":null,"landmark":null,"preferred_time":null}}
+{"input":"Do not call me again.","output":{"intent":"opt_out","language":"en","problem":null,"landmark":null,"preferred_time":null}}
+{"input":"Meri washing machine kaam nahi kar rahi hai. Hospital ke paas. 3 baje ke baad.","output":{"intent":"details","language":"hinglish","problem":"Washing machine not working","landmark":"Near hospital","preferred_time":"after 15:00"}}
+{"input":"मेरी वॉशिंग मशीन काम नहीं कर रही है।","output":{"intent":"details","language":"hi","problem":"वॉशिंग मशीन काम नहीं कर रही है","landmark":null,"preferred_time":null}}

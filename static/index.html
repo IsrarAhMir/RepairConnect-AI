@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RepairConnect | Service Desk</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="mark"><span>↗</span></div><div><b>repairconnect<span class="dot">.</span></b><small>Service operations</small></div></div>
+  <nav aria-label="Workspace">
+    <button class="nav active" data-page="overview"><span class="navicon">▦</span> Overview</button>
+    <button class="nav" data-page="calls"><span class="navicon">◉</span> Call simulator</button>
+    <button class="nav" data-page="schedule"><span class="navicon">▤</span> Technician schedule</button>
+    <button class="nav" data-page="waiting"><span class="navicon">☷</span> Waiting list</button>
+    <button class="nav" data-page="logs"><span class="navicon">≋</span> Activity & logs</button>
+  </nav>
+  <div class="sidebottom"><div class="status"><i></i> Local demo workspace</div><div id="stack" class="stack">Connecting…</div><small>Mock customer data only</small></div>
+</aside>
+<main>
+<header><div><p class="eyebrow">SERVICE DESK / <span id="crumb">OVERVIEW</span></p><h1 id="headline">Tomorrow's operations</h1><p class="sub" id="subtitle">Monitor appointment confirmations and technician availability.</p></div><button class="secondary" id="refresh">↻ &nbsp; Refresh</button></header>
+<div id="global-error" role="alert" hidden></div>
+<section id="overview" class="page active">
+  <div class="stats" id="stats"></div>
+  <div class="split">
+    <article class="panel"><div class="panelhead"><div><h2>Appointment queue</h2><p>Scheduled repair visits</p></div><button class="textbtn" data-go="schedule">Full schedule →</button></div><div class="tablewrap"><table><thead><tr><th>Customer</th><th>Time</th><th>Status</th><th></th></tr></thead><tbody id="queue"></tbody></table></div></article>
+    <article class="panel"><div class="panelhead"><div><h2>Technician workload</h2><p>Allocated visits by technician</p></div></div><div id="workload"></div><div class="notice"><strong>Next action</strong><p>Start a simulated confirmation call to update tomorrow's schedule.</p><button class="primary" data-go="calls">Open call simulator →</button></div></article>
+  </div>
+</section>
+<section id="calls" class="page">
+  <div class="callgrid">
+    <article class="panel callpanel"><div class="panelhead"><div><h2>Simulated customer call</h2><p>No phone service or actual calls required.</p></div><label class="toggle"><input type="checkbox" id="voice"> Speak replies</label></div>
+    <div class="callsetup"><label for="appointment">Booked appointment</label><div class="inline"><select id="appointment"></select><button id="start" class="primary">Start call</button></div></div>
+    <div class="chat" id="chat" aria-live="polite"><div class="emptychat">Select an appointment to begin the conversation.</div></div>
+    <div class="quick"><button data-say="1">1 · Confirm</button><button data-say="2">2 · Cancel</button><button data-say="3">3 · Reschedule</button><button data-say="[no answer]">No answer</button></div>
+    <form id="sendform" class="inputrow"><input id="message" placeholder="Type a reply in English, Hindi or Hinglish…" maxlength="2000" autocomplete="off"><button class="primary" id="send">Send</button></form>
+    <p class="help">Try “Come sometime after lunch, maybe” or “Meri machine kaam nahi kar rahi hai.”</p></article>
+    <article class="panel"><div class="panelhead"><div><h2>Agent execution</h2><p>Actual route of the latest conversation turn</p></div></div><div id="flow" class="flow"><div class="muted">Waiting for a customer response.</div></div><hr><h3>Decision details</h3><div id="decision" class="decision muted">No decision yet.</div><hr><h3>Extracted JSON</h3><pre id="json">{}</pre></article>
+  </div>
+</section>
+<section id="schedule" class="page"><article class="panel"><div class="panelhead"><div><h2>All scheduled visits</h2><p>Appointments are protected by a unique active-slot constraint.</p></div><select id="techfilter"><option value="">All technicians</option></select></div><div class="tablewrap"><table><thead><tr><th>Customer / appliance</th><th>Date</th><th>Time</th><th>Technician</th><th>Status</th><th></th></tr></thead><tbody id="schedulebody"></tbody></table></div></article></section>
+<section id="waiting" class="page"><article class="panel"><div class="panelhead"><div><h2>Waiting customers</h2><p>Released slots are offered in priority order. An offer is not a confirmation.</p></div></div><div class="tablewrap"><table><thead><tr><th>Priority</th><th>Customer</th><th>Appliance</th><th>Status</th></tr></thead><tbody id="waitbody"></tbody></table></div></article></section>
+<section id="logs" class="page"><article class="panel"><div class="panelhead"><div><h2>Conversation audit</h2><p>Inspect transcripts, extracted fields and decisions.</p></div><button id="download" class="secondary">Download JSON</button></div><div id="logbody"></div></article></section>
+<footer>RepairConnect · Local AI/ML assignment demonstration</footer>
+</main></div><script src="/app.js"></script>
+</body></html>
